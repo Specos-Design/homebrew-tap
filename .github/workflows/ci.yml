@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ["Casks/**", "scripts/**", ".github/workflows/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check style
+        run: brew style Casks
+
+      - name: Audit casks
+        run: |
+          set -euo pipefail
+          brew tap clyde-he/tap "$GITHUB_WORKSPACE"
+          brew trust --tap clyde-he/tap
+          rsync -a --delete Casks/ "$(brew --repo clyde-he/tap)/Casks/"
+          for cask in Casks/*.rb; do
+            brew audit --cask --online --strict "clyde-he/tap/$(basename "$cask" .rb)"
+          done

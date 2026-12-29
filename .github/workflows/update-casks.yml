@@ -1,0 +1,48 @@
+name: Update casks
+
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-casks
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read the Sparkle feeds
+        id: update
+        run: python3 -I scripts/update_casks.py
+
+      - name: Audit the updated casks
+        if: steps.update.outputs.changed != ''
+        env:
+          CHANGED: ${{ steps.update.outputs.changed }}
+        run: |
+          set -euo pipefail
+          brew tap clyde-he/tap "$GITHUB_WORKSPACE"
+          brew trust --tap clyde-he/tap
+          for token in $CHANGED; do
+            cp "Casks/$token.rb" "$(brew --repo clyde-he/tap)/Casks/$token.rb"
+            brew audit --cask --online --strict "clyde-he/tap/$token"
+          done
+
+      - name: Commit the updated casks
+        if: steps.update.outputs.changed != ''
+        env:
+          CHANGED: ${{ steps.update.outputs.changed }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks
+          git commit -m "chore: update $CHANGED"
+          git push
