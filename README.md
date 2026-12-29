@@ -17,7 +17,6 @@ brew install --cask specos-design/tap/crate
 | Crate | `crate` | macOS 14 |
 | Infinity Hub | `infinity-hub` | macOS 14 |
 | Needle | `needle-app` | macOS 26 |
-| NXPort | `nxport` | macOS 26 |
 | Tacho | `tacho` | macOS 26 |
 
 The Needle cask is `needle-app` because homebrew/core already has a `needle` formula.
