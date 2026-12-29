@@ -4,7 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths: ["Casks/**", "scripts/**", ".github/workflows/**"]
+    paths: ["Casks/**", "scripts/**", ".github/**"]
 
 permissions:
   contents: read
@@ -25,5 +25,30 @@ jobs:
           brew trust --tap specos-design/tap
           rsync -a --delete Casks/ "$(brew --repo specos-design/tap)/Casks/"
           for cask in Casks/*.rb; do
-            brew audit --cask --online --strict "specos-design/tap/$(basename "$cask" .rb)"
+            brew audit --cask --strict "specos-design/tap/$(basename "$cask" .rb)"
+          done
+
+      # updates.specos.design challenges CI runners (Cloudflare Bot Fight Mode), so
+      # the ZIPs come from the R2 API instead of brew's online audit.
+      - name: Check each app's signature and notarization
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$R2_SECRET_ACCESS_KEY" ]]; then
+            echo "::notice::R2 credentials are unavailable here, such as on a fork's pull request; skipping the signature check."
+            exit 0
+          fi
+          for cask in Casks/*.rb; do
+            token="$(basename "$cask" .rb)"
+            work="$RUNNER_TEMP/$token"
+            mkdir -p "$work"
+            python3 -I scripts/casks.py fetch "$token" "$work/app.zip"
+            ditto -x -k "$work/app.zip" "$work/extracted"
+            app="$(sed -nE 's/^  app "(.+)"$/\1/p' "$cask")"
+            codesign --verify --deep --strict "$work/extracted/$app"
+            spctl --assess --type execute --verbose=2 "$work/extracted/$app"
+            xcrun stapler validate "$work/extracted/$app"
           done

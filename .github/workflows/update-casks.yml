@@ -20,7 +20,11 @@ jobs:
 
       - name: Read the Sparkle feeds
         id: update
-        run: python3 -I scripts/update_casks.py
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python3 -I scripts/casks.py update
 
       - name: Commit the updated casks
         if: steps.update.outputs.changed != ''
