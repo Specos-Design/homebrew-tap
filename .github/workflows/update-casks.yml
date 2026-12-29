@@ -28,11 +28,11 @@ jobs:
           CHANGED: ${{ steps.update.outputs.changed }}
         run: |
           set -euo pipefail
-          brew tap clyde-he/tap "$GITHUB_WORKSPACE"
-          brew trust --tap clyde-he/tap
+          brew tap specos-design/tap "$GITHUB_WORKSPACE"
+          brew trust --tap specos-design/tap
           for token in $CHANGED; do
-            cp "Casks/$token.rb" "$(brew --repo clyde-he/tap)/Casks/$token.rb"
-            brew audit --cask --online --strict "clyde-he/tap/$token"
+            cp "Casks/$token.rb" "$(brew --repo specos-design/tap)/Casks/$token.rb"
+            brew audit --cask --online --strict "specos-design/tap/$token"
           done
 
       - name: Commit the updated casks

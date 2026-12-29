@@ -19,7 +19,7 @@ SPARKLE = "{http://www.andymatuschak.org/xml-namespaces/sparkle}"
 
 
 def fetch(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "clyde-he-homebrew-tap"})
+    request = urllib.request.Request(url, headers={"User-Agent": "specos-design-homebrew-tap"})
     with urllib.request.urlopen(request, timeout=120) as response:
         return response.read()
 

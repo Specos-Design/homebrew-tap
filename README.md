@@ -7,9 +7,9 @@ Homebrew casks for Specos apps. Every app here is signed with Developer ID, nota
 Homebrew loads casks from a third-party tap only after you trust it:
 
 ```bash
-brew tap clyde-he/tap
-brew trust --tap clyde-he/tap
-brew install --cask clyde-he/tap/crate
+brew tap specos-design/tap
+brew trust --tap specos-design/tap
+brew install --cask specos-design/tap/crate
 ```
 
 | App | Cask | Requires |
@@ -34,5 +34,5 @@ An app can join when it publishes Sparkle updates to `updates.specos.design` thr
 
 ```bash
 brew style Casks
-brew audit --cask --online --strict clyde-he/tap/<token>
+brew audit --cask --online --strict specos-design/tap/<token>
 ```
