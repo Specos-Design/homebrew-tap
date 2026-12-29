@@ -1,4 +1,4 @@
-cask "needle" do
+cask "needle-app" do
   version "0.2.1,12"
   sha256 "1fc7d14918e1cca138ad2e25d71438e124822b0aaa14d910cb1d64b7e66ee49a"
 
