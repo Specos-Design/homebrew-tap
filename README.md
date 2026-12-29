@@ -24,7 +24,7 @@ The Needle cask is `needle-app` because homebrew/core already has a `needle` for
 
 ## Updates
 
-The apps update themselves, so the casks declare `auto_updates true` and `brew upgrade` leaves them alone unless you pass `--greedy`.
+The apps update themselves with Sparkle, so the casks declare `auto_updates true`. Homebrew still upgrades one when the installed app is older than the cask, which only happens when Sparkle has not caught up yet.
 
 The **Update casks** workflow reads each app's Sparkle feed every four hours. When a feed has a newer build, it downloads the ZIP, records its sha256, audits the cask (including Homebrew's Gatekeeper check), and commits it to `main`.
 
