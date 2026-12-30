@@ -1,6 +1,6 @@
 cask "crate" do
-  version "0.1.26,31"
-  sha256 "f8abf0ab6f872bf0c478706f7847fa210fc491b3470224e2a771c1958d6783c6"
+  version "0.1.27,32"
+  sha256 "2ccb1dde8dfe852b7fc0633feea34959095e1c6db2a0cf8968e111d792e987cb"
 
   url "https://updates.specos.design/crate/Crate-v#{version.csv.first}-build.#{version.csv.second}.zip"
   name "Crate"
