@@ -1,6 +1,6 @@
 cask "tacho" do
-  version "0.3.1,6"
-  sha256 "b5085484b086050c673cef253276571555e1ce149c7ad906c9fd33adf0c9082c"
+  version "0.4.0,7"
+  sha256 "22a633154a57c292023014492b3e7b7385574a97590afbffc052609082e7fcde"
 
   url "https://updates.specos.design/tacho/Tacho-v#{version.csv.first}-build.#{version.csv.second}.zip"
   name "Tacho"
@@ -16,6 +16,7 @@ cask "tacho" do
   depends_on macos: :tahoe
 
   app "Tacho.app"
+  binary "#{appdir}/Tacho.app/Contents/Helpers/tacho"
 
   zap trash: [
     "~/Library/Caches/design.specos.tacho",
